@@ -1,0 +1,370 @@
+DR-RO-2921#sh run
+Building configuration...
+
+Current configuration : 8908 bytes
+!
+! Last configuration change at 14:42:16 CET Tue Nov 17 2015 by fseverin
+! NVRAM config last updated at 14:42:17 CET Tue Nov 17 2015 by fseverin
+! NVRAM config last updated at 14:42:17 CET Tue Nov 17 2015 by fseverin
+version 15.2
+no service pad
+service timestamps debug datetime msec localtime show-timezone
+service timestamps log datetime msec localtime show-timezone
+service password-encryption
+!
+hostname DR-RO-2921
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging buffered 50000
+enable secret 4 T2UiKevLhjJvutVdftGx9VVwQp/4OWlII2NTiWdWL1Q
+!
+no aaa new-model
+clock timezone CET 1 0
+clock summer-time LJETO recurring last Sun Mar 2:00 last Sun Oct 3:00
+!
+ip cef
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name veneto.hr
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+crypto pki trustpoint TP-self-signed-3437240719
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-3437240719
+ revocation-check none
+ rsakeypair TP-self-signed-3437240719
+!
+!
+crypto pki certificate chain TP-self-signed-3437240719
+ certificate self-signed 01
+  3082022B 30820194 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 33343337 32343037 3139301E 170D3134 30363137 30343237 
+  31365A17 0D323030 31303130 30303030 305A3031 312F302D 06035504 03132649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D33 34333732 
+  34303731 3930819F 300D0609 2A864886 F70D0101 01050003 818D0030 81890281 
+  8100B45C 78D64B36 35DF3EEC EC6D5853 DE1923E5 9156F3B4 7FCBBC72 BD5054EE 
+  C433DB9B 76EB80E7 18331047 AE9BF45E BE7828F0 488AC87E DBF0886F 65981C73 
+  8099D960 BA1A3B07 9496409B AE091D1A 9EAB69C0 B64BE190 C1321DE1 1D9DA36D 
+  0680849F 081E3B6F F779DD07 A3DE171D 907E4082 478D74F2 484E01A5 B9F77BCE 
+  7B810203 010001A3 53305130 0F060355 1D130101 FF040530 030101FF 301F0603 
+  551D2304 18301680 1478E941 36CFA307 630EDC4E CAE78A6A A76FE0D2 7F301D06 
+  03551D0E 04160414 78E94136 CFA30763 0EDC4ECA E78A6AA7 6FE0D27F 300D0609 
+  2A864886 F70D0101 05050003 818100A1 E634B551 4D40E7DF 558734D8 97CCDD3B 
+  0AEF4A7B 3866EB3B A66301AF 82B20FBD 78AD876C 71546B37 B391E913 B005A6AE 
+  9D486AA0 3A26D396 038CBDBB 440834DD E703E4FF 2B85ED8E 06F80F98 AF5E1084 
+  297285F4 B4A3EFDB 76DF9813 F7550407 E4724D21 B702ACC3 A30B2595 2868E7AB 
+  B382B289 9F1BA196 176DD413 FF5A6E
+  	quit
+license udi pid CISCO2921/K9 sn FGL182510J3
+!
+!
+username bznahor secret 5 $1$sFnY$/oM.4abPJjlyasDI8ZJEF1
+username ventocisco secret 5 $1$2oFp$HzwU4eLnFTbS837CW4zfW0
+username mmesic secret 5 $1$eRZJ$thprS5ZEV9RwYythuGBGj.
+username vjemin secret 5 $1$0Se9$DSHwP3IbF9bWaq9lJBsj10
+username bpugelnik secret 4 cZg6f6VHXNRdhnrSXVQTgQuWnvj0Y9ehV8KbpEoBsqI
+username splunk privilege 15 secret 4 Fd67SOfFGx3xQo5aDx/p72JZEv9eK8byKC/BiXnmP7o
+username splunk autocommand show running
+username ikolega secret 4 H3ia9gNJNGJAPv.bRyFujfj7s/i4ZAIiy3BLFx.Y2FM
+username fseverin secret 5 $1$8wKb$Lj3AOrpFHcvOgIBb8Dd3L1
+username fpongrac secret 5 $1$VGuK$wwChFu42.bUeuN0uSANwe.
+username nzunic secret 5 $1$yosz$RW4ZJ/JK7c6Qs3tHRjDj//
+!
+redundancy
+!
+!
+!
+!
+!
+ip tftp source-interface Loopback0
+! 
+!
+crypto isakmp policy 10
+ encr aes
+ authentication pre-share
+ group 2
+ lifetime 1200
+crypto isakmp key TEST-KEY address 192.168.4.100  
+crypto isakmp key TEST-KEY address 192.168.4.101  
+!
+!
+!
+!
+crypto gdoi group GET
+ identity number 1
+ server address ipv4 192.168.4.100
+ server address ipv4 192.168.4.101
+!
+!
+crypto map GETVPN local-address Loopback0
+crypto map GETVPN 10 gdoi 
+ set group GET
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 192.168.4.2 255.255.255.255
+!
+interface Embedded-Service-Engine0/0
+ no ip address
+ shutdown
+!
+interface GigabitEthernet0/0
+ description T-Com L2 Trunk
+ no ip address
+ no ip proxy-arp
+ load-interval 30
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.2000
+ description Centralna-Draskoviceva
+ bandwidth 10000
+ encapsulation dot1Q 2000
+ ip address 192.168.0.2 255.255.255.252
+ crypto map GETVPN
+!
+interface GigabitEthernet0/0.2101
+ description ZG-Zvonimirova
+ bandwidth 2000
+ encapsulation dot1Q 2101
+ ip address 192.168.0.13 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/0.2102
+ description ZG-Mesnicka
+ bandwidth 2000
+ encapsulation dot1Q 2102
+ ip address 192.168.0.21 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/0.2103
+ description PU-Flavijesvska
+ bandwidth 2000
+ encapsulation dot1Q 2103
+ ip address 192.168.0.29 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/0.2104
+ description RI-Riva
+ bandwidth 2000
+ encapsulation dot1Q 2104
+ ip address 192.168.0.37 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/0.2105
+ description PO-Narodni_Trg
+ bandwidth 2000
+ encapsulation dot1Q 2105
+ ip address 192.168.0.45 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/0.2106
+ description ST-Terziceva
+ bandwidth 2000
+ encapsulation dot1Q 2106
+ ip address 192.168.0.53 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/0.2107
+ description ZD-Veslacka
+ bandwidth 2000
+ encapsulation dot1Q 2107
+ ip address 192.168.0.61 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/1
+ description MN L2 Trunk
+ no ip address
+ load-interval 30
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1.3353
+ description ZG-Zvonimirova
+ bandwidth 5000
+ encapsulation dot1Q 3353
+ ip address 192.168.1.13 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/1.3372
+ description Centralna-Draskoviceva
+ bandwidth 50000
+ encapsulation dot1Q 3372
+ ip address 192.168.1.2 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/1.3373
+ description ZG-Mesnicka
+ bandwidth 5000
+ encapsulation dot1Q 3373
+ ip address 192.168.1.21 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/1.3374
+ description RI-Riva
+ bandwidth 5000
+ encapsulation dot1Q 3374
+ ip address 192.168.1.37 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/1.3375
+ description PU-Flavijesvska
+ bandwidth 5000
+ encapsulation dot1Q 3375
+ ip address 192.168.1.29 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/1.3376
+ description PO-Narodni_Trg
+ bandwidth 5000
+ encapsulation dot1Q 3376
+ ip address 192.168.1.45 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/1.3377
+ description ZD-Veslacka
+ bandwidth 5000
+ encapsulation dot1Q 3377
+ ip address 192.168.1.61 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/1.3378
+ description ST-Terziceva
+ bandwidth 5000
+ encapsulation dot1Q 3378
+ ip address 192.168.1.53 255.255.255.252
+ no ip proxy-arp
+ crypto map GETVPN
+!
+interface GigabitEthernet0/2
+ description DC-Core03.Gi0/18
+ ip address 172.31.254.26 255.255.255.248
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/0
+ description DR-KS-2911.Gi0/0
+ switchport access vlan 100
+ no ip address
+!
+interface GigabitEthernet0/0/1
+ no ip address
+!
+interface GigabitEthernet0/0/2
+ no ip address
+!
+interface GigabitEthernet0/0/3
+ no ip address
+!
+interface Vlan1
+ no ip address
+!
+interface Vlan100
+ ip address 192.168.1.202 255.255.255.252
+!
+!
+!
+router eigrp 10
+ distribute-list 11 out 
+ network 192.168.0.0 0.0.255.255
+ redistribute static
+ eigrp router-id 192.168.4.2
+!
+ip forward-protocol nd
+!
+no ip http server
+ip http access-class 23
+ip http authentication local
+no ip http secure-server
+ip http timeout-policy idle 60 life 86400 requests 10000
+ip flow-export destination 192.168.201.35 10100
+ip flow-top-talkers
+ top 10
+ sort-by bytes
+!
+ip route 172.16.254.0 255.255.255.0 172.31.254.25
+ip route 192.168.50.0 255.255.255.0 172.31.254.25 name DR-Server
+ip route 192.168.51.0 255.255.255.0 172.31.254.25 name DR-PC
+!
+ip access-list standard SNMP_ACCESS
+ permit 192.168.201.35
+ permit 192.168.201.18
+!
+logging source-interface Loopback0
+logging host 192.168.201.35
+logging host 192.168.201.18
+access-list 11 permit 192.168.4.0 0.0.0.255
+access-list 11 permit 192.168.50.0 0.0.0.255
+access-list 11 permit 192.168.51.0 0.0.0.255
+!
+!
+snmp-server community kJfpQ5153Nxc RO SNMP_ACCESS
+snmp-server location DR, S&T, Borongajska
+snmp-server enable traps entity-sensor threshold
+!
+control-plane
+!
+!
+privilege exec level 7 show
+!
+line con 0
+ exec-timeout 30 0
+ login local
+line aux 0
+line 2
+ no activation-character
+ no exec
+ transport preferred none
+ transport output lat pad telnet rlogin lapb-ta mop udptn v120 ssh
+ stopbits 1
+line vty 0 4
+ access-class 23 in
+ exec-timeout 30 0
+ privilege level 15
+ login local
+ transport input ssh
+line vty 5 15
+ exec-timeout 30 0
+ privilege level 15
+ login local
+ transport input none
+!
+scheduler allocate 20000 1000
+ntp source Loopback0
+ntp server 192.168.201.10
+!
+end

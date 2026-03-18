@@ -1,0 +1,45 @@
+2C3CDYBT9DH639796:
+  body_type: Coupe
+  doors: 2
+  drop_off_date_time: null
+  fuel_type: Petrol
+  is_active: true
+  is_rented: false
+  mileage: 12450
+  model: Challenger
+  pick_up_date_time: null
+  plate: ZG8522AF
+  renter_name: null
+  vendor: Dodge
+  vin: 2C3CDYBT9DH639796
+  year: 2016
+2T1KU4EE1DC091509:
+  body_type: SUV
+  doors: 4
+  drop_off_date_time: null
+  fuel_type: Petrol
+  is_active: false
+  is_rented: false
+  mileage: 230017
+  model: RAV4
+  pick_up_date_time: null
+  plate: ZG4408FI
+  renter_name: null
+  vendor: Toyota
+  vin: 2T1KU4EE1DC091509
+  year: 2013
+5TDYK3DC3FS584080:
+  body_type: Minivan
+  doors: 4
+  drop_off_date_time: null
+  fuel_type: Diesel
+  is_active: true
+  is_rented: false
+  mileage: 32780
+  model: Sienna
+  pick_up_date_time: null
+  plate: ZG1943MF
+  renter_name: null
+  vendor: Toyota
+  vin: 5TDYK3DC3FS584080
+  year: 2014
